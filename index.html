@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Мой друг — авторская груминг-студия в Некрасовке</title>
+  <style>
+    :root {
+      --bg-cream: #FBF8F3;
+      --bg-sand: #F3ECE1;
+      --bg-card: #FFFFFF;
+      --ink: #1F1D1A;
+      --ink-muted: #666057;
+      --accent: #C86D51;
+      --accent-hover: #B45A3E;
+      --accent-soft: #F7E7E1;
+      --sage: #5C7467;
+      --sage-soft: #E7EFEA;
+      --border: rgba(31, 29, 26, 0.1);
+      --shadow: 0 18px 40px -14px rgba(31, 29, 26, 0.08);
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      background: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; min-height: 44px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .serif { font-family: var(--font-serif); font-weight: 500; }
+    .italic-accent { font-style: italic; color: var(--accent); font-weight: 400; }
+
+    /* Шапка */
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 14px;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-style: italic; font-size: 20px;
+    }
+    .brand-title { font-family: var(--font-serif); font-size: 20px; font-weight: 600; line-height: 1.1; }
+    .brand-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+    .nav-links { display: none; gap: 24px; font-size: 14px; font-weight: 500; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 24px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      transition: transform 0.2s, background 0.2s; min-height: 46px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-dark:hover { background: var(--accent); }
+    .btn-accent { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -8px rgba(200, 109, 81, 0.5); }
+    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-outline { background: var(--bg-card); border: 1px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { background: var(--bg-sand); }
+
+    /* Первый экран */
+    .hero { padding: 36px 0 64px; }
+    .hero-grid { display: grid; gap: 36px; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr 0.85fr; } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: var(--bg-sand); border: 1px solid var(--border);
+      font-size: 13px; margin-bottom: 18px;
+    }
+    .badge-star {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--accent); color: #fff; font-size: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin-bottom: 18px; }
+    .hero-desc { font-size: 16px; color: var(--ink-muted); max-width: 540px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      padding-top: 20px; border-top: 1px solid var(--border); max-width: 460px;
+    }
+    .stat-num { font-family: var(--font-serif); font-size: 24px; font-weight: 600; }
+    .stat-lbl { font-size: 12px; color: var(--ink-muted); }
+
+    /* Арочная карточка справа */
+    .arch-card {
+      background: linear-gradient(160deg, #E8D9C5 0%, #D9C3A9 100%);
+      border-radius: 170px 170px 28px 28px;
+      padding: 28px 24px; min-height: 380px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .arch-visual {
+      margin: auto; text-align: center; padding: 20px 0;
+    }
+    .arch-visual svg { width: 140px; height: 140px; }
+    .arch-footer {
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
+      padding: 16px 18px; border-radius: 20px; border: 1px solid var(--border);
+    }
+    .arch-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sage); font-weight: 700; }
+    .arch-addr { font-family: var(--font-serif); font-size: 17px; margin-top: 2px; }
+    /* Секции и заголовки */
+    .section { padding: 64px 0; }
+    .section-sand { background: var(--bg-sand); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-white { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .eyebrow { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .section-title { font-size: clamp(26px, 4vw, 38px); line-height: 1.18; margin-bottom: 28px; }
+
+    /* Калькулятор */
+    .calc-grid { display: grid; gap: 24px; align-items: start; }
+    @media (min-width: 900px) { .calc-grid { grid-template-columns: 1.25fr 0.75fr; } }
+    .panel {
+      background: var(--bg-cream); border-radius: 26px; padding: 24px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .step-block { margin-bottom: 24px; }
+    .step-block:last-child { margin-bottom: 0; }
+    .step-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff;
+      font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .opts-grid-2 { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    .opts-grid-3 { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 600px) {
+      .opts-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .opts-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    .opt-btn {
+      text-align: left; padding: 14px; border-radius: 18px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      transition: all 0.2s; display: flex; flex-direction: column; justify-content: center;
+    }
+    .opt-btn:hover { border-color: rgba(31, 29, 26, 0.3); }
+    .opt-btn.active { background: var(--accent-soft); border-color: var(--accent); }
+    .opt-btn.active-sage { background: var(--sage-soft); border-color: var(--sage); }
+    .opt-name { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .opt-desc { font-size: 12px; color: var(--ink-muted); margin-top: 3px; line-height: 1.35; }
+
+    /* Чек-смета */
+    .receipt {
+      background: var(--ink); color: #fff; border-radius: 26px; padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .receipt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .receipt-time { background: rgba(255,255,255,0.12); padding: 5px 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+    .receipt-list { list-style: none; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.14); display: grid; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.88); }
+    .receipt-list li { display: flex; gap: 8px; }
+    .check-mark { color: var(--accent); font-weight: 700; }
+    .receipt-total { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 18px; }
+    .price-val { font-family: var(--font-serif); font-size: 36px; font-weight: 600; line-height: 1; margin-top: 4px; }
+    .fix-tag { background: var(--sage); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 8px; font-weight: 600; }
+
+    /* Шторка До / После */
+    .ba-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+    .ba-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-pill { padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--bg-sand); color: var(--ink); }
+    .tab-pill.active { background: var(--ink); color: #fff; }
+    .ba-box {
+      position: relative; height: 360px; border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      user-select: none; touch-action: none; cursor: ew-resize;
+    }
+    @media (min-width: 768px) { .ba-box { height: 430px; } }
+    .ba-layer {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; text-align: center;
+    }
+    .ba-after-bg { background: linear-gradient(135deg, #F7EFE6 0%, #E6EFEA 100%); }
+    .ba-before-bg { background: linear-gradient(135deg, #DFD3C3 0%, #CBBBA6 100%); }
+    .ba-pill {
+      position: absolute; top: 16px; padding: 6px 14px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #fff;
+    }
+    .ba-pill-left { left: 16px; background: rgba(31, 29, 26, 0.85); }
+    .ba-pill-right { right: 16px; background: var(--sage); }
+    .ba-line { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 12px rgba(0,0,0,0.3); pointer-events: none; }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+
+    /* Отзывы */
+    .reviews-grid { display: grid; gap: 18px; }
+    @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card {
+      background: var(--bg-cream); border-radius: 24px; padding: 22px;
+      border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .review-top { display: flex; justify-content: space-between; font-size: 12px; }
+    .stars { color: var(--accent); letter-spacing: 2px; }
+    .review-text { font-size: 14px; color: rgba(31, 29, 26, 0.82); }
+    .review-author { padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; }
+
+    /* Запись и контакты */
+    .booking-grid { display: grid; gap: 24px; align-items: start; }
+    @media (min-width: 900px) { .booking-grid { grid-template-columns: 1.25fr 0.75fr; } }
+    .form-card { background: var(--bg-card); border-radius: 26px; padding: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .calc-summary-bar {
+      display: none; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--sage-soft); border: 1px solid rgba(92, 116, 103, 0.3);
+      padding: 14px 16px; border-radius: 18px; margin-bottom: 20px;
+    }
+    .slots-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip-btn {
+      padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 600;
+      background: var(--bg-cream); border: 1px solid var(--border); color: var(--ink);
+    }
+    .chip-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip-btn.active-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .inputs-row { display: grid; gap: 12px; margin-bottom: 18px; }
+    @media (min-width: 600px) { .inputs-row { grid-template-columns: 1fr 1fr; } }
+    .field {
+      width: 100%; min-height: 46px; padding: 12px 16px; border-radius: 16px;
+      background: var(--bg-cream); border: 1px solid var(--border); font-size: 14px; color: var(--ink);
+    }
+    .field:focus { outline: none; border-color: var(--accent); }
+    .success-box {
+      display: none; text-align: center; padding: 28px 20px; border-radius: 20px;
+      background: var(--bg-cream); border: 1px solid var(--sage);
+    }
+    .contacts-card { background: var(--ink); color: #fff; border-radius: 26px; padding: 28px; display: grid; gap: 18px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+    .footer { background: var(--ink); color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.1); padding: 24px 0; text-align: center; font-size: 12px; }
+    .demo-toast {
+      position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
+      max-width: 300px; background: var(--ink); color: #fff; padding: 16px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 16px 32px rgba(0,0,0,0.25); font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo">Мд</div>
+        <div>
+          <div class="brand-title" id="js-brand-name">Мой друг</div>
+          <div class="brand-sub" id="js-brand-sub">Некрасовка • Лавриненко, 11к1</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#calculator">Калькулятор цены</a>
+        <a href="#gallery">До / После</a>
+        <a href="#reviews">Отзывы (5.0 ★)</a>
+      </nav>
+
+      <a href="#booking" class="btn btn-dark">Записаться</a>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span class="badge-star">★</span>
+          <span><strong id="js-rating">5.0</strong> на Яндекс Картах • Более <span id="js-rev-count">190</span> отзывов</span>
+        </div>
+
+        <h1 class="serif">
+          Груминг, на который <span class="italic-accent">питомец идёт с радостью</span>
+        </h1>
+
+        <p class="hero-desc">
+          Авторская студия в Некрасовке с <strong>отдельным входом</strong>. Работаем бережно,
+          без седации и спешки — мастера со стажем от 5 лет и гипоаллергенная косметика.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#calculator" class="btn btn-accent">Рассчитать цену за 30 сек</a>
+          <a href="#booking" class="btn btn-outline">Выбрать окошко</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">0%</div>
+            <div class="stat-lbl">Наркоза и стресса</div>
+          </div>
+          <div>
+            <div class="stat-num">5+ лет</div>
+            <div class="stat-lbl">Опыт грумеров</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-lbl">Стерильность</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Арочная визитка студии -->
+      <div class="arch-card">
+        <div class="arch-visual">
+          <svg viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="64" r="24" fill="#C86D51" fill-opacity="0.9"/>
+            <circle cx="34" cy="40" r="10" fill="#C86D51" fill-opacity="0.85"/>
+            <circle cx="51" cy="28" r="10" fill="#C86D51" fill-opacity="0.85"/>
+            <circle cx="69" cy="28" r="10" fill="#C86D51" fill-opacity="0.85"/>
+            <circle cx="86" cy="40" r="10" fill="#C86D51" fill-opacity="0.85"/>
+          </svg>
+          <div class="serif" style="font-size: 18px; color: #1F1D1A; margin-top: 8px;">Забота в каждом движении</div>
+        </div>
+
+        <div class="arch-footer">
+          <div class="arch-tag">Отдельный вход с улицы</div>
+          <div class="arch-addr" id="js-hero-address">Москва, ул. Лавриненко, 11, корп. 1</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Калькулятор цены -->
+  <section id="calculator" class="section section-sand">
+    <div class="container">
+      <span class="eyebrow">Прозрачный расчёт</span>
+      <h2 class="serif section-title">
+        Калькулятор стоимости <span class="italic-accent">ухода за 30 секунд</span>
+      </h2>
+
+      <div class="calc-grid">
+        <div class="panel">
+          <div class="step-block">
+            <div class="step-title"><span class="step-num">1</span> Кто ваш питомец?</div>
+            <div id="js-pet-opts" class="opts-grid-2"></div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-title"><span class="step-num">2</span> Программа ухода</div>
+            <div id="js-srv-opts" class="opts-grid-3"></div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-title"><span class="step-num">3</span> Состояние шерсти</div>
+            <div id="js-coat-opts" class="opts-grid-3"></div>
+          </div>
+        </div>
+
+        <div class="receipt">
+          <div class="receipt-head">
+            <div>
+              <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.65;">Смета визита</span>
+              <h3 id="js-calc-title" class="serif" style="font-size: 24px; margin-top: 4px;">Полный комплекс</h3>
+            </div>
+            <span id="js-calc-time" class="receipt-time">~ 120 мин</span>
+          </div>
+
+          <ul id="js-calc-list" class="receipt-list"></ul>
+
+          <div class="receipt-total">
+            <div>
+              <span style="font-size: 12px; opacity: 0.65;">Итоговая стоимость</span>
+              <div id="js-calc-price" class="price-val">3 300 ₽</div>
+            </div>
+            <span class="fix-tag">Фикс-цена</span>
+          </div>
+
+          <button type="button" id="js-transfer-btn" class="btn btn-accent" style="width: 100%; margin-top: 22px;">
+            Записаться с этим расчётом →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Шторка До / После -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="ba-head">
+        <div>
+          <span class="eyebrow">Наглядный результат</span>
+          <h2 class="serif section-title" style="margin-bottom: 0;">
+            Потяните шторку <span class="italic-accent">До / После</span>
+          </h2>
+        </div>
+        <div class="ba-tabs" id="js-ba-tabs"></div>
+      </div>
+
+      <div id="js-ba-box" class="ba-box">
+        <div class="ba-layer ba-after-bg">
+          <span class="ba-pill ba-pill-right">ПОСЛЕ</span>
+          <div class="serif" id="js-after-title" style="font-size: 26px; margin-bottom: 8px;">Арчи после комплексного ухода</div>
+          <p id="js-after-desc" style="font-size: 14px; color: var(--ink-muted); max-width: 420px;">
+            Ровный породный силуэт, мягкая блестящая шерсть без колтунов и аккуратно подпиленные когти.
+          </p>
+        </div>
+
+        <div id="js-ba-before" class="ba-layer ba-before-bg" style="clip-path: inset(0 50% 0 0);">
+          <span class="ba-pill ba-pill-left">ДО</span>
+          <div class="serif" id="js-before-title" style="font-size: 26px; margin-bottom: 8px;">Арчи до визита в студию</div>
+          <p id="js-before-desc" style="font-size: 14px; color: var(--ink-muted); max-width: 420px;">
+            Отросший подшёрсток, потеря формы на лапках и небольшие колтуны за ушами.
+          </p>
+        </div>
+
+        <div id="js-ba-line" class="ba-line" style="left: 50%;">
+          <div class="ba-knob">↔</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews" class="section section-white">
+    <div class="container">
+      <span class="eyebrow">Репутация в Некрасовке</span>
+      <h2 class="serif section-title">Отзывы с Яндекс Карт (5.0 ★)</h2>
+      <div id="js-reviews-grid" class="reviews-grid"></div>
+    </div>
+  </section>
+  <!-- Онлайн-запись и контакты -->
+  <section id="booking" class="section section-sand">
+    <div class="container booking-grid">
+      <div class="form-card">
+        <span class="eyebrow">Запись за 1 минуту</span>
+        <h2 class="serif section-title" style="margin-bottom: 20px;">Выберите мастера и время</h2>
+
+        <div id="js-calc-bar" class="calc-summary-bar">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--sage); text-transform: uppercase;">Из калькулятора</div>
+            <div id="js-calc-bar-text" style="font-size: 14px; font-weight: 600;"></div>
+          </div>
+          <div id="js-calc-bar-price" class="serif" style="font-size: 20px; font-weight: 600;"></div>
+        </div>
+
+        <div id="js-success-box" class="success-box">
+          <h3 class="serif" style="font-size: 24px; margin-bottom: 8px;">Заявка создана!</h3>
+          <p id="js-success-text" style="font-size: 14px; color: var(--ink-muted); margin-bottom: 16px;"></p>
+          <button type="button" id="js-reset-btn" class="btn btn-dark">Создать новую запись</button>
+        </div>
+
+        <form id="js-booking-form">
+          <div style="font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 8px;">1. МАСТЕР</div>
+          <div id="js-masters-wrap" class="opts-grid-2" style="margin-bottom: 18px;"></div>
+
+          <div style="font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 8px;">2. ДЕНЬ И ВРЕМЯ</div>
+          <div id="js-days-wrap" class="slots-wrap"></div>
+          <div id="js-slots-wrap" class="slots-wrap"></div>
+
+          <div class="inputs-row">
+            <input type="text" id="js-in-pet" class="field" required placeholder="Кличка и порода" />
+            <input type="tel" id="js-in-phone" class="field" required placeholder="+7 (999) 000-00-00" />
+          </div>
+
+          <button type="submit" id="js-submit-btn" class="btn btn-dark" style="width: 100%;">
+            Забронировать завтра на 13:00
+          </button>
+        </form>
+      </div>
+
+      <div class="contacts-card">
+        <h3 class="serif" style="font-size: 26px;">Контакты студии</h3>
+        <div style="font-size: 14px; color: rgba(255,255,255,0.85); display: grid; gap: 10px;">
+          <div id="js-contact-addr">Москва, ул. Лавриненко, 11, корп. 1</div>
+          <div style="color: var(--accent); font-size: 13px;">Отдельный вход со стороны улицы • ЖК «Некрасовка»</div>
+          <div id="js-contact-hours">Ежедневно 10:00 – 20:00</div>
+          <a href="#" id="js-phone-link" class="serif" style="font-size: 24px; color: var(--accent); margin-top: 6px;">
+            +7 (925) 550-35-38
+          </a>
+        </div>
+
+        <div class="contact-links">
+          <a href="#" target="_blank" rel="noopener" class="btn btn-accent js-link-wa">WhatsApp</a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline js-link-tg" style="color: var(--ink);">Telegram</a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline js-link-ymaps" style="color: var(--ink);">Яндекс Карты</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container" id="js-footer-copy">
+      © 2026 Зоосалон «Мой друг» • Москва, ул. Лавриненко, 11, корп. 1
+    </div>
+  </footer>
+
+  <!-- Плашка демо -->
+  <div id="js-demo-toast" class="demo-toast">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+      <span style="font-weight: 700; color: var(--accent); text-transform: uppercase; font-size: 10px; letter-spacing: 0.08em;">
+        Демо для «Мой друг»
+      </span>
+      <button type="button" id="js-close-toast" style="color: rgba(255,255,255,0.6); min-height: 24px; padding: 0 6px;">✕</button>
+    </div>
+    <p style="color: rgba(255,255,255,0.85); line-height: 1.4;">
+      Покликайте калькулятор и шторку «До/После». При запуске подключим ваши фото, домен .ru и заявки в Telegram.
+    </p>
+  </div>
+
+  <script>
+    const CONFIG = {
+      name: "Мой друг",
+      sub: "Некрасовка • Лавриненко, 11к1",
+      address: "Москва, ул. Лавриненко, 11, корп. 1",
+      schedule: "Ежедневно 10:00 – 20:00",
+      phoneDisplay: "+7 (925) 550-35-38",
+      phoneRaw: "79255503538",
+      rating: "5.0",
+      reviewsCount: "194",
+      links: {
+        wa: ["https:/", "wa.me", "79255503538"],
+        tg: ["https:/", "t.me", "+79255503538"],
+        ymaps: ["https:/", "yandex.ru", "maps", "?text=Москва%20улица%20Лавриненко%2011%20корпус%201%20Мой%20друг"]
+      },
+      pets: [
+        { id: "small", label: "Мелкая собака", examples: "Шпиц, йорк, мальтипу (до 6 кг)", mult: 1, extraTime: 0 },
+        { id: "medium", label: "Средняя собака", examples: "Корги, пудель, спаниель (6–15 кг)", mult: 1.25, extraTime: 15 },
+        { id: "large", label: "Крупная собака", examples: "Хаски, самоед, лабрадор (от 15 кг)", mult: 1.65, extraTime: 30 },
+        { id: "cat", label: "Кошка / Кот", examples: "Британская, мейн-кун (без наркоза)", mult: 1.05, extraTime: 0 }
+      ],
+      services: [
+        {
+          id: "complex",
+          title: "Полный комплекс",
+          subtitle: "Стрижка + SPA-купание + гигиена",
+          price: 3300,
+          duration: 120,
+          included: [
+            "Купание в 3 этапа гипоаллергенной косметикой",
+            "Модельная или породная стрижка",
+            "Стрижка когтей с подпиливанием гриндером",
+            "Чистка ушек и зоны вокруг глаз"
+          ]
+        },
+        {
+          id: "hygiene",
+          title: "Гигиенический уход",
+          subtitle: "Для щенков и поддержания формы",
+          price: 2500,
+          duration: 75,
+          included: [
+            "Бережное мытьё и сушка компрессором",
+            "Окантовка лапок, мордочки и интимных зон",
+            "Подстригание когтей и чистка ушей",
+            "Знакомство малыша со студией без стресса"
+          ]
+        },
+        {
+          id: "molting",
+          title: "Экспресс-линька",
+          subtitle: "До 90% меньше шерсти дома",
+          price: 3400,
+          duration: 110,
+          included: [
+            "Глубокое вычёсывание подшёрстка",
+            "Распаривающая маска для лёгкого отхождения",
+            "Выдув профессиональным компрессором",
+            "Стрижка когтей и гигиена ушей"
+          ]
+        }
+      ],
+      coats: [
+        { id: "normal", label: "Ухоженная шерсть", extra: 0, time: 0, note: "Регулярное расчёсывание, без колтунов" },
+        { id: "light", label: "Небольшие колтуны", extra: 500, time: 20, note: "Локально за ушами или на лапках (+20 мин)" },
+        { id: "heavy", label: "Сильные колтуны", extra: 1000, time: 40, note: "Бережный разбор со спреями (+40 мин)" }
+      ],
+      gallery: [
+        {
+          tab: "Арчи (Шпиц)",
+          beforeTitle: "Арчи до визита в студию",
+          beforeDesc: "Отросший подшёрсток, потеря формы на лапках и небольшие колтуны за ушами.",
+          afterTitle: "Арчи после комплексного ухода",
+          afterDesc: "Ровный породный силуэт, мягкая блестящая шерсть без колтунов и подпиленные когти."
+        },
+        {
+          tab: "Луна (Мальтипу)",
+          beforeTitle: "Луна до стрижки «Тедди»",
+          beforeDesc: "Спутанные кудри после активных прогулок и отросшая чёлка на глазах.",
+          afterTitle: "Луна после SPA-комплекса",
+          afterDesc: "Плюшевая объёмная шерсть, аккуратная мордочка и чистые ушки."
+        }
+      ],
+      masters: [
+        { id: "anna", name: "Анна Соколова", exp: "Опыт 7 лет • Шпицы, мальтипу", slots: ["10:30", "13:00", "16:00", "18:30"] },
+        { id: "elena", name: "Елена Морозова", exp: "Опыт 6 лет • Кошки и линька", slots: ["11:00", "14:30", "17:30"] }
+      ],
+      reviews: [
+        {
+          author: "Екатерина М.",
+          pet: "Шпиц Ричи",
+          date: "Неделю назад",
+          text: "Очень уютная и чистая студия! Огромный плюс — отдельный вход с улицы, собака не пересекается в тесном коридоре с другими животными. Мастер Анна просто волшебница."
+        },
+        {
+          author: "Артём и Ольга",
+          pet: "Кот Семён (британец)",
+          date: "2 недели назад",
+          text: "Боялись вести кота на экспресс-линьку, потому что он с характером. Но здесь работают без седации и очень спокойно — Семён даже не шипел. Шерсти дома больше нет!"
+        },
+        {
+          author: "Марина Д.",
+          pet: "Мальтипу Бэлла",
+          date: "Месяц назад",
+          text: "Ходим на Лавриненко, 11к1 уже второй год. Всегда идеальная форма мордочки, когти подпилены аккуратно, шерсть после их косметики пахнет как после дорогого салона."
+        }
+      ]
+    };
+
+    // Инициализация текстов и ссылок из CONFIG
+    function initConfig() {
+      document.getElementById("js-brand-name").textContent = CONFIG.name;
+      document.getElementById("js-brand-sub").textContent = CONFIG.sub;
+      document.getElementById("js-rating").textContent = CONFIG.rating;
+      document.getElementById("js-rev-count").textContent = CONFIG.reviewsCount;
+      document.getElementById("js-hero-address").textContent = CONFIG.address;
+      document.getElementById("js-contact-addr").textContent = CONFIG.address;
+      document.getElementById("js-contact-hours").textContent = CONFIG.schedule;
+      document.getElementById("js-footer-copy").textContent = "© 2026 Зоосалон «" + CONFIG.name + "» • " + CONFIG.address;
+
+      const phoneEl = document.getElementById("js-phone-link");
+      phoneEl.textContent = CONFIG.phoneDisplay;
+      phoneEl.href = "tel:+" + CONFIG.phoneRaw;
+
+      document.querySelectorAll(".js-link-wa").forEach(el => { el.href = CONFIG.links.wa.join("/"); });
+      document.querySelectorAll(".js-link-tg").forEach(el => { el.href = CONFIG.links.tg.join("/"); });
+      document.querySelectorAll(".js-link-ymaps").forEach(el => { el.href = CONFIG.links.ymaps.join("/"); });
+    }
+    const state = {
+      pet: "small",
+      service: "complex",
+      coat: "normal",
+      galleryIdx: 0,
+      master: "anna",
+      day: "Завтра",
+      slot: "13:00"
+    };
+
+    function calcSummary() {
+      const petObj = CONFIG.pets.find(p => p.id === state.pet);
+      const srvObj = CONFIG.services.find(s => s.id === state.service);
+      const coatObj = CONFIG.coats.find(c => c.id === state.coat);
+      const total = Math.round((srvObj.price * petObj.mult + coatObj.extra) / 100) * 100;
+      const mins = srvObj.duration + petObj.extraTime + coatObj.time;
+      return { petObj, srvObj, coatObj, total, mins };
+    }
+
+    function renderCalc() {
+      const { srvObj, total, mins } = calcSummary();
+
+      document.getElementById("js-pet-opts").innerHTML = CONFIG.pets.map(p => `
+        <button type="button" class="opt-btn ${p.id === state.pet ? "active" : ""}" data-pet="${p.id}">
+          <span class="opt-name">${p.label}</span>
+          <span class="opt-desc">${p.examples}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("js-srv-opts").innerHTML = CONFIG.services.map(s => `
+        <button type="button" class="opt-btn ${s.id === state.service ? "active" : ""}" data-srv="${s.id}">
+          <span class="opt-name">${s.title}</span>
+          <span class="opt-desc">${s.subtitle}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("js-coat-opts").innerHTML = CONFIG.coats.map(c => `
+        <button type="button" class="opt-btn ${c.id === state.coat ? "active-sage" : ""}" data-coat="${c.id}">
+          <span class="opt-name">${c.label}</span>
+          <span class="opt-desc">${c.note}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("js-calc-title").textContent = srvObj.title;
+      document.getElementById("js-calc-time").textContent = "~ " + mins + " мин";
+      document.getElementById("js-calc-price").textContent = total.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("js-calc-list").innerHTML = srvObj.included.map(item => `
+        <li><span class="check-mark">✓</span><span>${item}</span></li>
+      `).join("");
+
+      document.querySelectorAll("[data-pet]").forEach(b => b.onclick = () => { state.pet = b.dataset.pet; renderCalc(); });
+      document.querySelectorAll("[data-srv]").forEach(b => b.onclick = () => { state.service = b.dataset.srv; renderCalc(); });
+      document.querySelectorAll("[data-coat]").forEach(b => b.onclick = () => { state.coat = b.dataset.coat; renderCalc(); });
+    }
+
+    function renderGallery() {
+      const item = CONFIG.gallery[state.galleryIdx];
+      document.getElementById("js-ba-tabs").innerHTML = CONFIG.gallery.map((g, i) => `
+        <button type="button" class="tab-pill ${i === state.galleryIdx ? "active" : ""}" data-gidx="${i}">${g.tab}</button>
+      `).join("");
+
+      document.getElementById("js-before-title").textContent = item.beforeTitle;
+      document.getElementById("js-before-desc").textContent = item.beforeDesc;
+      document.getElementById("js-after-title").textContent = item.afterTitle;
+      document.getElementById("js-after-desc").textContent = item.afterDesc;
+
+      document.querySelectorAll("[data-gidx]").forEach(b => b.onclick = () => {
+        state.galleryIdx = Number(b.dataset.gidx);
+        setSlider(50);
+        renderGallery();
+      });
+    }
+
+    function setSlider(pct) {
+      document.getElementById("js-ba-before").style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      document.getElementById("js-ba-line").style.left = pct + "%";
+    }
+
+    function initSlider() {
+      const box = document.getElementById("js-ba-box");
+      const update = (clientX) => {
+        const rect = box.getBoundingClientRect();
+        const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+        setSlider(Math.round((x / rect.width) * 100));
+      };
+      box.addEventListener("pointerdown", e => { box.setPointerCapture(e.pointerId); update(e.clientX); });
+      box.addEventListener("pointermove", e => { if (e.buttons === 1) update(e.clientX); });
+    }
+
+    function renderReviews() {
+      document.getElementById("js-reviews-grid").innerHTML = CONFIG.reviews.map(r => `
+        <article class="review-card">
+          <div>
+            <div class="review-top"><span class="stars">★★★★★</span><span style="color: var(--ink-muted);">${r.date}</span></div>
+            <p class="review-text" style="margin-top: 10px;">«${r.text}»</p>
+          </div>
+          <div class="review-author"><strong>${r.author}</strong> • <span style="color: var(--ink-muted);">${r.pet}</span></div>
+        </article>
+      `).join("");
+    }
+
+    function renderBooking() {
+      const mObj = CONFIG.masters.find(m => m.id === state.master);
+
+      document.getElementById("js-masters-wrap").innerHTML = CONFIG.masters.map(m => `
+        <button type="button" class="opt-btn ${m.id === state.master ? "active" : ""}" data-mid="${m.id}">
+          <span class="opt-name">${m.name}</span>
+          <span class="opt-desc">${m.exp}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("js-days-wrap").innerHTML = ["Сегодня", "Завтра", "В субботу"].map(d => `
+        <button type="button" class="chip-btn ${d === state.day ? "active" : ""}" data-day="${d}">${d}</button>
+      `).join("");
+
+      document.getElementById("js-slots-wrap").innerHTML = mObj.slots.map(s => `
+        <button type="button" class="chip-btn ${s === state.slot ? "active-accent" : ""}" data-slot="${s}">${s}</button>
+      `).join("");
+
+      document.getElementById("js-submit-btn").textContent = `Забронировать ${state.day.toLowerCase()} на ${state.slot}`;
+
+      document.querySelectorAll("[data-mid]").forEach(b => b.onclick = () => {
+        state.master = b.dataset.mid;
+        state.slot = CONFIG.masters.find(m => m.id === state.master).slots[0];
+        renderBooking();
+      });
+      document.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { state.day = b.dataset.day; renderBooking(); });
+      document.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => { state.slot = b.dataset.slot; renderBooking(); });
+    }
+
+    document.getElementById("js-transfer-btn").onclick = () => {
+      const { petObj, srvObj, total } = calcSummary();
+      const bar = document.getElementById("js-calc-bar");
+      bar.style.display = "flex";
+      document.getElementById("js-calc-bar-text").textContent = `${srvObj.title} • ${petObj.label}`;
+      document.getElementById("js-calc-bar-price").textContent = total.toLocaleString("ru-RU") + " ₽";
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.getElementById("js-booking-form").onsubmit = (e) => {
+      e.preventDefault();
+      const mObj = CONFIG.masters.find(m => m.id === state.master);
+      const petVal = document.getElementById("js-in-pet").value.trim();
+      document.getElementById("js-booking-form").style.display = "none";
+      document.getElementById("js-success-box").style.display = "block";
+      document.getElementById("js-success-text").innerHTML =
+        `Питомец: <strong>${petVal}</strong>. Мастер <strong>${mObj.name}</strong> ждёт вас (${state.day.toLowerCase()} в <strong>${state.slot}</strong>). В боевой версии заявка сразу уйдёт в Telegram администратора.`;
+    };
+
+    document.getElementById("js-reset-btn").onclick = () => {
+      document.getElementById("js-booking-form").style.display = "block";
+      document.getElementById("js-success-box").style.display = "none";
+    };
+
+    document.getElementById("js-close-toast").onclick = () => {
+      document.getElementById("js-demo-toast").style.display = "none";
+    };
+
+    initConfig();
+    renderCalc();
+    renderGallery();
+    initSlider();
+    renderReviews();
+    renderBooking();
+  </script>
+</body>
+</html>
